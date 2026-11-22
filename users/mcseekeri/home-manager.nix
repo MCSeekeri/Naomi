@@ -39,11 +39,15 @@
       kiwix
       peazip
       v2rayn
+      spotify
+      tor-browser
+      monero-gui
       # 主题
       # 游戏娱乐
       vlc
       splayer-next
       scanmem
+      bs-manager
       # 开发套件
       nixpkgs-review
       lucky-commit
@@ -54,6 +58,7 @@
       git-filter-repo
       mcp-nixos
       nur.repos.trev.chrome-devtools-mcp
+      nur.repos.MCSeekeri.workbuddy
       # 常用工具
       btrfs-assistant
       nix-diff

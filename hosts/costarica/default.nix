@@ -11,7 +11,6 @@
 
     "${self}/modules/Services/nginx.nix"
     "${self}/modules/Services/dae"
-    "${self}/modules/Services/geph5.nix"
 
     "${self}/users/mihomo"
   ];
