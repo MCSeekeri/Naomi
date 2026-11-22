@@ -11,6 +11,7 @@
     "${self}/modules/Home/browser/librewolf.nix"
     "${self}/modules/Home/browser/chromium.nix"
     # "${self}/modules/Home/activitywatch.nix"
+    "${self}/modules/Home/ai-tools.nix"
     "${self}/modules/Home/awesome-terminal.nix"
     "${self}/modules/Home/direnv.nix"
     "${self}/modules/Home/ghostty.nix"
