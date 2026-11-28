@@ -28,4 +28,10 @@
       ];
     };
   };
+
+  systemd.services.redis-rsshub.serviceConfig = {
+    ProcSubset = "pid";
+    ProtectProc = "invisible";
+    RemoveIPC = true;
+  };
 }

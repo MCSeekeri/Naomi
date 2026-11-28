@@ -22,4 +22,10 @@
         ++ lib.optional config.services.misskey.redis.createLocally "/run/redis-misskey";
     };
   };
+
+  systemd.services.redis-misskey.serviceConfig = {
+    ProcSubset = "pid";
+    ProtectProc = "invisible";
+    RemoveIPC = true;
+  };
 }

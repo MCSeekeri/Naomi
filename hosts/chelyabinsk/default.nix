@@ -333,6 +333,11 @@ in
     services = {
       "cloudflared-tunnel-chelyabinsk".environment.TUNNEL_TRANSPORT_PROTOCOL = lib.mkForce "http2";
       podman-siyuan.serviceConfig.TimeoutStartSec = lib.mkForce "5min";
+      "redis-wordpress".serviceConfig = {
+        ProcSubset = "pid";
+        ProtectProc = "invisible";
+        RemoveIPC = true;
+      };
     }
     // lib.genAttrs [ "phpfpm-transteam" "phpfpm-studio" ] (name: {
       serviceConfig = lib.phpPoolHardening (

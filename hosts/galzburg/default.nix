@@ -81,24 +81,17 @@
     description = "usque MASQUE client (WARP over HTTP/3)";
     after = [ "network-online.target" ];
     wants = [ "network-online.target" ];
-    serviceConfig = {
+    serviceConfig = lib.serviceHardening {
       ExecStart = "${pkgs.usque}/bin/usque socks -b 127.0.0.1 -p 1080 -c ${config.sops.secrets.usque_config.path}";
       User = "usque";
       Group = "usque";
       Restart = "always";
       RestartSec = "5s";
-      ProtectSystem = "strict";
-      ProtectHome = true;
-      PrivateTmp = true;
-      NoNewPrivileges = true;
-      RestrictAddressFamilies = [
-        "AF_INET"
-        "AF_INET6"
-        "AF_UNIX"
-      ];
     };
     wantedBy = [ "multi-user.target" ];
   };
+
+  systemd.services.changedetection-io.serviceConfig = lib.serviceHardening { };
 
   hardware = {
     cpu.type = "qemu";

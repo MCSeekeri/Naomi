@@ -12,4 +12,6 @@
       ROCKET_PORT = 8222;
     };
   };
+
+  systemd.services.vaultwarden.serviceConfig.PrivateMounts = true;
 }

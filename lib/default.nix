@@ -129,6 +129,7 @@ lib.extend (
 
     hardenedServiceConfig = {
       LockPersonality = true;
+      NoNewPrivileges = true;
       PrivateDevices = true;
       PrivateMounts = true;
       PrivateTmp = true;
@@ -143,10 +144,16 @@ lib.extend (
       ProtectProc = "invisible";
       ProtectSystem = "strict";
       RemoveIPC = true;
+      RestrictAddressFamilies = [
+        "AF_UNIX"
+        "AF_INET"
+        "AF_INET6"
+      ];
       RestrictNamespaces = true;
       RestrictRealtime = true;
       RestrictSUIDSGID = true;
       SystemCallArchitectures = "native";
+      SystemCallErrorNumber = "EPERM";
       SystemCallFilter = [
         "@system-service"
         "~@debug"
@@ -173,9 +180,8 @@ lib.extend (
 
     phpPoolHardening =
       writablePaths:
-      final.recursiveUpdate final.hardenedServiceConfig {
+      removeAttrs (final.recursiveUpdate final.hardenedServiceConfig {
         ProtectSystem = lib.mkForce "strict";
-        UMask = "0022";
         SystemCallFilter = [
           "@system-service"
           "~@debug"
@@ -186,7 +192,7 @@ lib.extend (
           "~@obsolete"
           "~@cpu-emulation"
         ];
-      }
+      }) [ "UMask" ]
       // {
         ReadWritePaths = final.mkAfter writablePaths;
       };
