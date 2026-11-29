@@ -498,7 +498,7 @@
 
     luker = {
       enable = true;
-      configFile = "/var/lib/SillyTavern/sillytavern.yaml";
+      configFile = "/var/lib/Luker/sillytavern.yaml";
     };
 
     restic.backups = {
@@ -507,7 +507,7 @@
         passwordFile = config.sops.secrets.restic_password.path;
         environmentFile = config.sops.secrets.restic_r2_env.path;
         paths = [
-          "/var/lib/SillyTavern"
+          "/var/lib/Luker"
           "/var/backup"
           "/var/lib/ntfy-sh"
           "/var/lib/archisteamfarm"
@@ -515,17 +515,17 @@
           "/var/lib/misskey"
         ];
         exclude = [
-          "/var/lib/SillyTavern/data/_cache"
-          "/var/lib/SillyTavern/data/_webpack"
-          "/var/lib/SillyTavern/data/_errors"
-          "/var/lib/SillyTavern/data/_css"
-          "/var/lib/SillyTavern/data/_storage"
-          "/var/lib/SillyTavern/data/_uploads"
-          "/var/lib/SillyTavern/data/diagnostic-reports"
-          "/var/lib/SillyTavern/data/access.log"
-          "/var/lib/SillyTavern/data/content.log*"
-          "/var/lib/SillyTavern/data/default-user/thumbnails"
-          "/var/lib/SillyTavern/extensions/*/.git"
+          "/var/lib/Luker/data/_cache"
+          "/var/lib/Luker/data/_webpack"
+          "/var/lib/Luker/data/_errors"
+          "/var/lib/Luker/data/_css"
+          "/var/lib/Luker/data/_storage"
+          "/var/lib/Luker/data/_uploads"
+          "/var/lib/Luker/data/diagnostic-reports"
+          "/var/lib/Luker/data/access.log"
+          "/var/lib/Luker/data/content.log*"
+          "/var/lib/Luker/data/default-user/thumbnails"
+          "/var/lib/Luker/extensions/third-party/*/.git"
           "*.map"
           "/var/backup/postgresql/all.prev.sql*"
           "/var/lib/davis/var/cache"
@@ -787,10 +787,6 @@
     services = {
       tailscaled.serviceConfig = {
         LogLevelMax = "notice";
-      };
-
-      luker = {
-        serviceConfig = lib.serviceHardening { ReadWritePaths = [ "/var/lib/SillyTavern" ]; };
       };
 
       beszel-hub = {
