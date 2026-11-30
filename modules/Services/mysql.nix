@@ -5,8 +5,6 @@
   ...
 }:
 {
-  environment.systemPackages = lib.optionals config.services.mysql.enable [ pkgs.mycli ];
-
   services = {
     mysql = {
       enable = lib.mkDefault true;

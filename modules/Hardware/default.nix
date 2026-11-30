@@ -239,7 +239,7 @@ in
         ++ lib.optionals hasGpu [
           vulkan-tools
           libva-utils
-          nvtopPackages.full
+          nvtop
         ]
         ++ lib.optionals hasNvidiaGpu [ cudaPackages.cuda_cudart ]
         ++ lib.optionals hasAmdGpu [
