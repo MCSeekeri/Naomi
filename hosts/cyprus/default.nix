@@ -56,7 +56,7 @@
 
     users.mcseekeri = {
       xdg.configFile."umbriel/host.toml".text = ''
-        [output."eDP-1"]
+        [output."BOE 0x0B38 0x00000003"]
         scale = 1.25
         vrr = "fullscreen"
 
