@@ -305,6 +305,48 @@
             };
           };
         }
+        {
+          tag = "vless-xhttp-direct";
+          listen = "127.0.0.1";
+          port = 30102;
+          protocol = "vless";
+          settings = {
+            clients = [
+              {
+                id = config.sops.placeholder."xray-uuid";
+                email = "galzburg@xhttp-direct";
+              }
+            ];
+            decryption = config.sops.placeholder."xray-vless-decryption";
+          };
+          sniffing = {
+            enabled = true;
+            destOverride = [
+              "http"
+              "tls"
+              "quic"
+            ];
+            routeOnly = true;
+          };
+          streamSettings = {
+            sockopt = {
+              trustedXForwardedFor = [ "X-Forwarded-For" ];
+            };
+            network = "xhttp";
+            xhttpSettings = {
+              path = "/storage";
+              xPaddingObfsMode = true;
+              xPaddingMethod = "tokenish";
+              xPaddingPlacement = "queryInHeader";
+              xPaddingHeader = "X-Signature";
+              xPaddingKey = "sig";
+              sessionIDPlacement = "query";
+              sessionIDKey = "id";
+              seqPlacement = "query";
+              seqKey = "part";
+            };
+          };
+        }
       ];
       observatory = {
         subjectSelector = [
@@ -332,11 +374,6 @@
         ];
         rules = [
           {
-            type = "field";
-            port = 53;
-            balancerTag = "auto";
-          }
-          {
             # 容易被大公司用 DMCA 击落
             type = "field";
             protocol = [ "bittorrent" ];
@@ -356,6 +393,17 @@
             type = "field";
             ip = [ "geoip:private" ];
             outboundTag = "block";
+          }
+          {
+            type = "field";
+            inboundTag = [ "vless-xhttp-direct" ];
+            network = "tcp,udp";
+            outboundTag = "direct";
+          }
+          {
+            type = "field";
+            port = 53;
+            balancerTag = "auto";
           }
           {
             type = "field";
@@ -460,6 +508,14 @@
 
             handle /static* {
               reverse_proxy h2c://127.0.0.1:30101 {
+                header_up X-Forwarded-For {http.vars.client_ip}
+                flush_interval -1
+                stream_close_delay 5m
+              }
+            }
+
+            handle /storage* {
+              reverse_proxy h2c://127.0.0.1:30102 {
                 header_up X-Forwarded-For {http.vars.client_ip}
                 flush_interval -1
                 stream_close_delay 5m
@@ -645,6 +701,14 @@
             };
             "ea-app.mcseekeri.com" = {
               extraConfig = ''
+                handle /storage* {
+                  reverse_proxy h2c://127.0.0.1:30102 {
+                    header_up X-Forwarded-For {http.vars.client_ip}
+                    flush_interval -1
+                    stream_close_delay 5m
+                  }
+                }
+
                 handle /static* {
                   reverse_proxy h2c://127.0.0.1:30101 {
                     header_up X-Forwarded-For {http.vars.client_ip}
