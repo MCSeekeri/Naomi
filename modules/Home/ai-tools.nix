@@ -6,5 +6,6 @@
     zcode
     chatgpt
     antigravity-cli
+    tokscale
   ];
 }

@@ -1,10 +1,15 @@
 {
   config,
+  inputs,
   lib,
   pkgs,
   self,
   ...
 }:
+let
+  controlPlane =
+    inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hindsight-control-plane;
+in
 {
 
   services.postgresql = {
@@ -96,6 +101,36 @@
       RestartSec = 5;
       TimeoutStopSec = 75;
       ReadWritePaths = [ "/run/postgresql" ];
+    };
+  };
+
+  systemd.services.hindsight-control-plane = {
+    description = "Hindsight Control Plane (Web UI)";
+    wantedBy = [ "multi-user.target" ];
+    wants = [
+      "network-online.target"
+      "hindsight.service"
+    ];
+    after = [
+      "network-online.target"
+      "hindsight.service"
+    ];
+
+    environment = {
+      HOME = "/var/lib/hindsight-control-plane";
+      HOSTNAME = "127.0.0.1";
+      PORT = "9999";
+      HINDSIGHT_CP_DATAPLANE_API_URL = "http://127.0.0.1:8888";
+      NEXT_TELEMETRY_DISABLED = "1";
+    };
+
+    serviceConfig = lib.serviceHardening {
+      User = "hindsight";
+      Group = "hindsight";
+      StateDirectory = "hindsight-control-plane";
+      ExecStart = "${controlPlane}/bin/hindsight-control-plane";
+      Restart = "on-failure";
+      RestartSec = 5;
     };
   };
 }
