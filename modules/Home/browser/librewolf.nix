@@ -55,7 +55,6 @@
               tampermonkey
               multi-account-containers
               temporary-containers-plus
-              bilisponsorblock
             ];
           };
         };
