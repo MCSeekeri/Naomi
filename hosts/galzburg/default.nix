@@ -241,6 +241,7 @@
       acceptTerms = true;
       defaults = {
         email = "mcseekeri@outlook.com";
+        keyType = "ec384";
         dnsProvider = "cloudflare";
         environmentFile = config.sops.secrets.acme.path;
         extraLegoFlags = [ "--dns.propagation.disable-rns" ];
