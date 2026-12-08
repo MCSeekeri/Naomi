@@ -16,7 +16,6 @@
 
     "${self}/modules/Services/cockpit.nix"
     "${self}/modules/Services/cloudflared.nix"
-    "${self}/modules/Services/ollama.nix"
     "${self}/modules/Services/archisteamfarm.nix"
     # "${self}/modules/Services/privatebin.nix"
     "${self}/modules/Services/misskey.nix"
