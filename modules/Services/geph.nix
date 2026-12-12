@@ -13,7 +13,7 @@
 
   services.geph = {
     enable = true;
-    configFile = config.sops.secrets.geph5-config.path;
+    configFile = config.sops.secrets.geph-config.path;
   };
 
   systemd.services.geph = {
@@ -39,9 +39,9 @@
       ];
     };
   };
-  sops.secrets.geph5-config = {
+  sops.secrets.geph-config = {
     format = "yaml";
     key = "";
-    sopsFile = "${self}/secrets/services/geph5.yaml";
+    sopsFile = "${self}/secrets/services/geph.yaml";
   };
 }
