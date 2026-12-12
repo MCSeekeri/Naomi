@@ -40,7 +40,7 @@
     };
 
     stylix = {
-      url = "github:danth/stylix";
+      url = "github:nix-community/stylix";
       inputs = {
         nixpkgs.follows = "nixpkgs";
         flake-parts.follows = "flake-parts";
@@ -171,14 +171,14 @@
 
             apps.check = {
               program = pkgs.writeShellApplication {
-              name = "check";
-              runtimeInputs = [
-                pkgs.nix-fast-build
-                pkgs.nix-eval-jobs
-              ];
-              text = ''
-                nix-fast-build --skip-cached "$@"
-              '';
+                name = "check";
+                runtimeInputs = [
+                  pkgs.nix-fast-build
+                  pkgs.nix-eval-jobs
+                ];
+                text = ''
+                  nix-fast-build --skip-cached "$@"
+                '';
               };
             };
           };

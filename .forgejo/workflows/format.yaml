@@ -19,13 +19,13 @@ jobs:
 
     steps:
       - name: 拉取仓库
-        uses: https://data.forgejo.org/actions/checkout@v6
+        uses: https://data.forgejo.org/actions/checkout@v7
         with:
           ref: ${{ forgejo.event.pull_request.head.sha }}
           fetch-depth: 1
 
       - name: 恢复 Nix 缓存
-        uses: https://data.forgejo.org/actions/cache@v5
+        uses: https://data.forgejo.org/actions/cache@v6
         with:
           path: |
             ~/.cache/nix
