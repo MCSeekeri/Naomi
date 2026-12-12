@@ -5,7 +5,7 @@ let
   scan =
     prefix: dir:
     lib.pipe (builtins.readDir dir) [
-      (lib.filterAttrs (name: _: !lib.hasPrefix "." name))
+      (lib.filterAttrs (name: _: !lib.hasPrefix "." name && !lib.hasPrefix "_" name))
       (lib.mapAttrs (
         name: type:
         if type == "directory" then
@@ -45,7 +45,14 @@ let
       inner (args // injected // lib.genAttrs missingArgs (name: args.config._module.args.${name}))
     else
       inner;
+
+  scanned = scan "" ./.;
+  strip = name: lib.removeSuffix ".nix" name;
+  wrapAll = lib.mapAttrs' (name: module: lib.nameValuePair (strip name) (wrap module));
 in
 {
-  flake.nixosModules = lib.mapAttrs (_: wrap) (scan "" ./.);
+  flake = {
+    homeModules = wrapAll (lib.filterAttrs (name: _: lib.hasPrefix "Home/" name) scanned);
+    nixosModules = wrapAll (lib.filterAttrs (name: _: !lib.hasPrefix "Home/" name) scanned);
+  };
 }

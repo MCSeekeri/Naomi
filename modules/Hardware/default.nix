@@ -5,7 +5,6 @@
   ...
 }:
 # 疯狂大重构……这套系统已经复杂到我看不懂了
-
 let
   hasIgpu = lib.hasIgpu config;
   hasDgpu = lib.hasDgpu config;

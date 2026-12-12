@@ -1,8 +1,15 @@
 {
-  projectRootFile = "flake.nix";
+  settings = {
+    global.excludes = [
+      ".sops.yaml"
+      "secrets/**"
+      "modules/Services/caddy-iis/legacy/*"
+    ];
 
-  settings.global = {
-    excludes = [ "modules/Services/caddy-iis/legacy/*" ];
+    formatter.actionlint.options = [
+      "-config-file"
+      "${./.github/actionlint.yaml}"
+    ];
   };
 
   programs = {
@@ -15,7 +22,6 @@
     shellcheck = {
       enable = true;
       extra-checks = [ "all" ];
-      excludes = [ ".envrc" ];
     };
     shfmt = {
       enable = true;
@@ -25,13 +31,6 @@
     fish_indent.enable = true;
     yamlfmt = {
       enable = true;
-      excludes = [
-        ".sops.yaml"
-        "secrets/*.yaml"
-        "secrets/*.yml"
-        "secrets/**/*.yaml"
-        "secrets/**/*.yml"
-      ];
       settings = {
         formatter = {
           type = "basic";
@@ -42,13 +41,6 @@
     };
     yamllint = {
       enable = true;
-      excludes = [
-        ".sops.yaml"
-        "secrets/*.yaml"
-        "secrets/*.yml"
-        "secrets/**/*.yaml"
-        "secrets/**/*.yml"
-      ];
       settings = {
         extends = "default";
         rules = {
@@ -70,27 +62,16 @@
             ];
             check-keys = false;
           };
-          key-duplicates = "enable";
-          trailing-spaces = "enable";
-          new-line-at-end-of-file = "enable";
-          comments-indentation = "enable";
           braces = {
             min-spaces-inside = 0;
             max-spaces-inside = 1;
-          };
-          brackets = {
-            min-spaces-inside = 0;
-            max-spaces-inside = 0;
           };
         };
       };
     };
 
     dos2unix.enable = true;
-    actionlint = {
-      enable = true;
-      excludes = [ ".forgejo/workflows/**" ];
-    };
+    actionlint.enable = true;
     keep-sorted.enable = true;
     autocorrect = {
       enable = true;
@@ -124,5 +105,7 @@
         end-of-line = "lf";
       };
     };
+    nixf-diagnose.enable = true;
+    kdlfmt.enable = true;
   };
 }

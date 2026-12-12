@@ -144,11 +144,14 @@
           in
           {
             treefmt.config = import ./treefmt.nix;
-            formatter = config.treefmt.build.wrapper;
 
-            checks = lib.mapAttrs' (
-              name: host: lib.nameValuePair "nixos-${name}" host.config.system.build.toplevel
-            ) inputs.self.nixosConfigurations;
+            checks =
+              lib.mapAttrs' (name: host: lib.nameValuePair "nixos-${name}" host.config.system.build.toplevel)
+                (
+                  lib.filterAttrs (
+                    _: host: host.pkgs.stdenv.hostPlatform.system == system
+                  ) inputs.self.nixosConfigurations
+                );
 
             _module.args.pkgs = import inputs.nixpkgs {
               inherit system;
@@ -160,13 +163,14 @@
             };
 
             devShells.default = pkgs.mkShell {
+              packages = devPackages;
               shellHook = ''
-                export PATH="$PATH:${lib.makeBinPath devPackages}"
                 export fish_complete_path="${lib.makeSearchPath "share/fish/vendor_completions.d" devPackages}:$fish_complete_path"
               '';
             };
 
-            apps.check.program = pkgs.writeShellApplication {
+            apps.check = {
+              program = pkgs.writeShellApplication {
               name = "check";
               runtimeInputs = [
                 pkgs.nix-fast-build
@@ -175,6 +179,7 @@
               text = ''
                 nix-fast-build --skip-cached "$@"
               '';
+              };
             };
           };
       }

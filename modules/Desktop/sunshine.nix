@@ -11,5 +11,4 @@ _: {
     enable = true;
     capSysNice = true;
   };
-
 }

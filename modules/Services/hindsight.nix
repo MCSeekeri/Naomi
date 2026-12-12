@@ -11,7 +11,6 @@ let
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hindsight-control-plane;
 in
 {
-
   services.postgresql = {
     enable = lib.mkDefault true;
     extensions = ps: [ ps.pgvector ];

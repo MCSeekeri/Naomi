@@ -1,0 +1,9 @@
+self-hosted-runner:
+  labels:
+    - codeberg-medium-lazy
+    - codeberg-tiny-lazy
+paths:
+  .forgejo/workflows/*.yaml:
+    ignore:
+      - 'undefined variable "forgejo"'
+      - 'invalid format because owner and repo and ref should not be empty'
