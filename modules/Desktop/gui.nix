@@ -15,6 +15,7 @@
     };
   };
   programs.xwayland.enable = true;
+  boot.kernelModules = [ "uinput" ];
 
   services = {
     gnome.gcr-ssh-agent.enable = true;
@@ -62,6 +63,9 @@
     };
   };
   services = {
+    udev.extraRules = ''
+      KERNEL=="uinput", SUBSYSTEM=="misc", TAG+="uaccess"
+    '';
     gnome = {
       at-spi2-core.enable = true;
       gnome-keyring.enable = true;

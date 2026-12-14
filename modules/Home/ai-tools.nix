@@ -7,5 +7,6 @@
     chatgpt
     antigravity-cli
     tokscale
+    pkgs.nur.repos.MCSeekeri.computer-use-linux
   ];
 }

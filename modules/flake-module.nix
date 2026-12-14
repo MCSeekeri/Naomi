@@ -1,41 +1,42 @@
-{ lib, inputs, ... }:
+{ inputs, lib, ... }:
 let
-  join = prefix: name: if prefix == "" then name else "${prefix}/${name}";
-
+  entries = dir: lib.mapAttrsToList (name: type: { inherit name type; }) (builtins.readDir dir);
   scan =
     prefix: dir:
-    lib.pipe (builtins.readDir dir) [
-      (lib.filterAttrs (name: _: !lib.hasPrefix "." name && !lib.hasPrefix "_" name))
-      (lib.mapAttrs (
-        name: type:
-        if type == "directory" then
-          (
-            if builtins.pathExists (dir + "/${name}/default.nix") then
-              { "${join prefix name}" = dir + "/${name}"; }
-            else
-              scan (join prefix name) (dir + "/${name}")
-          )
-        else if
-          type == "regular"
-          && lib.hasSuffix ".nix" name
-          && name != "default.nix"
-          && name != "flake-module.nix"
-        then
-          { "${join prefix name}" = dir + "/${name}"; }
+    lib.concatMap (
+      entry:
+      let
+        path = dir + "/${entry.name}";
+        name = if prefix == "" then entry.name else "${prefix}/${entry.name}";
+        hidden = lib.hasPrefix "." entry.name || lib.hasPrefix "_" entry.name;
+        isModuleFile =
+          entry.type == "regular"
+          && lib.hasSuffix ".nix" entry.name
+          && entry.name != "default.nix"
+          && entry.name != "flake-module.nix";
+      in
+      if hidden then
+        [ ]
+      else if entry.type == "directory" then
+        if builtins.pathExists (path + "/default.nix") then
+          [ (lib.nameValuePair (lib.removeSuffix ".nix" name) path) ]
         else
-          { }
-      ))
-      lib.attrValues
-      (builtins.foldl' (acc: mods: acc // mods) { })
-    ];
+          scan name path
+      else if isModuleFile then
+        [ (lib.nameValuePair (lib.removeSuffix ".nix" name) path) ]
+      else
+        [ ]
+    ) (entries dir);
 
-  wrap =
-    module: args:
+  modules = lib.listToAttrs (scan "" ./.);
+  mkModule =
+    path: args:
     let
-      inner = import module;
+      inner = import path;
       injected = {
-        inherit (inputs.self) lib;
+        inherit inputs;
         inherit (inputs) self;
+        lib = inputs.self.lib;
       };
       missingArgs = builtins.filter (name: !(args ? ${name} || injected ? ${name})) (
         builtins.attrNames (builtins.functionArgs inner)
@@ -45,14 +46,14 @@ let
       inner (args // injected // lib.genAttrs missingArgs (name: args.config._module.args.${name}))
     else
       inner;
-
-  scanned = scan "" ./.;
-  strip = name: lib.removeSuffix ".nix" name;
-  wrapAll = lib.mapAttrs' (name: module: lib.nameValuePair (strip name) (wrap module));
 in
 {
   flake = {
-    homeModules = wrapAll (lib.filterAttrs (name: _: lib.hasPrefix "Home/" name) scanned);
-    nixosModules = wrapAll (lib.filterAttrs (name: _: !lib.hasPrefix "Home/" name) scanned);
+    nixosModules = lib.mapAttrs (_: mkModule) (
+      lib.filterAttrs (name: _: !lib.hasPrefix "Home/" name) modules
+    );
+    homeModules = lib.mapAttrs (_: mkModule) (
+      lib.filterAttrs (name: _: lib.hasPrefix "Home/" name) modules
+    );
   };
 }

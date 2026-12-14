@@ -107,8 +107,6 @@
     inputs@{ flake-parts, ... }:
     flake-parts.lib.mkFlake { inherit inputs; } (
       { lib, inputs, ... }: {
-        flake.lib = import ./lib { inherit lib; };
-
         imports = [
           inputs.flake-parts.flakeModules.easyOverlay
           inputs.treefmt-nix.flakeModule
@@ -117,6 +115,8 @@
           ./pkgs/flake-module.nix
         ];
         systems = [ "x86_64-linux" ];
+
+        flake.lib = import ./lib { inherit lib; };
 
         perSystem =
           {
@@ -145,14 +145,6 @@
           {
             treefmt.config = import ./treefmt.nix;
 
-            checks =
-              lib.mapAttrs' (name: host: lib.nameValuePair "nixos-${name}" host.config.system.build.toplevel)
-                (
-                  lib.filterAttrs (
-                    _: host: host.pkgs.stdenv.hostPlatform.system == system
-                  ) inputs.self.nixosConfigurations
-                );
-
             _module.args.pkgs = import inputs.nixpkgs {
               inherit system;
               config = {
@@ -161,6 +153,14 @@
               };
               overlays = [ ];
             };
+
+            checks =
+              lib.mapAttrs' (name: host: lib.nameValuePair "nixos-${name}" host.config.system.build.toplevel)
+                (
+                  lib.filterAttrs (
+                    _: host: host.pkgs.stdenv.hostPlatform.system == system
+                  ) inputs.self.nixosConfigurations
+                );
 
             devShells.default = pkgs.mkShell {
               packages = devPackages;

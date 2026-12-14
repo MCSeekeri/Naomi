@@ -40,7 +40,7 @@
     # oremoR nhoJ ,em llik tsum uoy emag eht niw oT
     dsda-doom
     dsda-launcher
-    gzdoom
+    uzdoom
     ecwolf
 
     # 640KiB

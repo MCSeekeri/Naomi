@@ -386,15 +386,6 @@
     ];
   };
 
-  security = {
-    pam = {
-      yubico = {
-        enable = true;
-        id = "23392590";
-      };
-    };
-  };
-
   programs = {
     wireshark = {
       enable = true;

@@ -86,6 +86,24 @@
     };
   };
 
+  dconf.settings."org/gnome/desktop/interface" = {
+    toolkit-accessibility = true;
+  };
+
+  systemd.user.services.at-spi-enabled = {
+    Unit = {
+      Description = "Enable AT-SPI accessibility on the session bus";
+      After = [ "at-spi-dbus-bus.service" ];
+      Requires = [ "at-spi-dbus-bus.service" ];
+    };
+    Service = {
+      Type = "oneshot";
+      RemainAfterExit = true;
+      ExecStart = "${pkgs.systemd}/bin/busctl --user set-property org.a11y.Bus /org/a11y/bus org.a11y.Status IsEnabled b true";
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {

@@ -1,7 +1,6 @@
 {
   config,
   inputs,
-  outputs,
   self,
   pkgs,
   lib,
@@ -70,7 +69,7 @@
     useUserPackages = true;
     useGlobalPkgs = true;
     extraSpecialArgs = {
-      inherit self inputs outputs;
+      inherit self inputs;
       lib = (import "${self}/lib") {
         lib = import "${inputs.home-manager}/modules/lib/stdlib-extended.nix" inputs.nixpkgs.lib;
       };
