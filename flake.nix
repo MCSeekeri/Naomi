@@ -133,7 +133,7 @@
               nix-tree
               nix-fast-build
               nix-eval-jobs
-              nixos-rebuild-ng
+              nixos-rebuild
               config.treefmt.build.wrapper
             ];
           in
