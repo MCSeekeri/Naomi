@@ -2,11 +2,15 @@
   programs = {
     chromium = {
       enable = true;
+      commandLineArgs = [
+        "--disable-breakpad"
+        "--disable-domain-reliability"
+        "--no-pings"
+        "--no-service-autorun"
+      ];
       extensions = [
         { id = "cjpalhdlnbpafiamejdnhcphjbkeiagm"; } # ublock origin
-        { id = "jinjaccalgkegednnccohejagnlnfdag"; } # violentmonkey
         { id = "bdiifdefkgmcblbcghdlonllpjhhjgof"; } # 简约翻译
-        { id = "cimiefiiaegbelhefglklhhakcgmhkai"; } # Plasma Integration
       ];
     };
   };

@@ -91,6 +91,24 @@
     };
     compsize.enable = lib.mkDefault (lib.hasBtrfs config);
     partition-manager.enable = lib.mkDefault (lib.hasGui config);
+    chromium = lib.mkIf (lib.hasGui config) {
+      enable = true;
+      extraOpts = {
+        AlternateErrorPagesEnabled = false;
+        BackgroundModeEnabled = false;
+        BlockThirdPartyCookies = true;
+        ChromeVariations = 1;
+        FeedbackSurveysEnabled = false;
+        MetricsReportingEnabled = false;
+        NetworkPredictionOptions = 2;
+        PasswordLeakDetectionEnabled = false;
+        PaymentMethodQueryEnabled = false;
+        SearchSuggestEnabled = false;
+        SpellCheckServiceEnabled = false;
+        UrlKeyedAnonymizedDataCollectionEnabled = false;
+        UserFeedbackAllowed = false;
+      };
+    };
   };
   environment = {
     enableAllTerminfo = true;
@@ -174,7 +192,7 @@
       ++ lib.optionals (lib.hasBtrfs config) [ btrfs-progs ]
       ++ lib.optionals (lib.hasGui config) [
         # 桌面应用
-        ungoogled-chromium
+        chromium
         # 开发环境
         gcc
         cmake

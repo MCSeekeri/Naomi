@@ -36,14 +36,16 @@
         style = "compact";
         inline_height = 20;
         search_mode = "fuzzy";
+        enter_accept = false;
       };
     };
 
     bash = {
       enable = true;
       initExtra = lib.mkAfter ''
-        if [[ -n "$(type -p flyline 2>/dev/null)" ]]; then
-          flyline key bind Ctrl+r 'always=runBashCommand(__atuin_widget_run)+submitOrNewline'
+        if type -t flyline &>/dev/null; then
+          flyline key bind Ctrl+r 'always=runBashCommand(__atuin_widget_run)'
+          flyline key bind Up 'editingBufferMode+cursorOnFirstLine=runBashCommand("__atuin_history --shell-up-key-binding --keymap-mode=emacs")'
         fi
       '';
     };

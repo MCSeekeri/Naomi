@@ -350,17 +350,16 @@
       };
     };
     chromium = {
-      package = pkgs.ungoogled-chromium;
+      package = pkgs.chromium;
       extensions = [
         { id = "fpeoodllldobpkbkabpblcfaogecpndd"; } # Webrecoder
         { id = "pfnededegaaopdmhkdmcofjmoldfiped"; } # ZeroOmega
         { id = "chphlpgkkbolifaimnlloiipkdnihall"; } # OneTab
         { id = "mnjggcdmjocbbbhaepdhchncahnbgone"; } # SponsorBlock
-        { id = "eaoelafamejbnggahofapllmfhlhajdd"; } # B站空降助手
-        { id = "oboonakemofpalcgghocfoadofidjkkk"; } # KeePassXC
+        { id = "bpheenkkpfbnibpaigfbpgpdgegicnlk"; } # 我将如闪电般空降
         { id = "mafpmfcccpbjnhfhjnllmmalhifmlcie"; } # ...
         { id = "kdbmhfkmnlmbkgbabkdealhhbfhlmmon"; } # SteamDB
-        { id = "hhinaapppaileiechjoiifaancjggfjm"; } # Web Scrobbler
+        { id = "nngceckbapebfimnlniiiahkandclblb"; } # BitWarden
       ];
     };
     vscodium = {

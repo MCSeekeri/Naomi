@@ -387,6 +387,19 @@
   };
 
   programs = {
+    chromium.extraOpts = {
+      AutofillAddressEnabled = false;
+      AutofillCreditCardEnabled = false;
+      BrowserSignin = 0;
+      ComponentUpdatesEnabled = false;
+      DnsOverHttpsMode = "off";
+      PasswordManagerEnabled = false;
+      SafeBrowsingProtectionLevel = 0;
+      SigninInterceptionEnabled = false;
+      SyncDisabled = true;
+      TranslateEnabled = false;
+      WebRtcIPHandling = "default_public_interface_only";
+    };
     wireshark = {
       enable = true;
       package = pkgs.wireshark;
