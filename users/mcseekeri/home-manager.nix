@@ -203,6 +203,22 @@
   gtk = {
     enable = true;
 
+    theme = {
+      name = "catppuccin-mocha-lavender-standard";
+      package = pkgs.catppuccin-gtk.override {
+        variant = "mocha";
+        accents = [ "lavender" ];
+      };
+    };
+
+    colorScheme = "dark";
+
+    font = {
+      name = "Sarasa UI SC";
+      size = 16;
+      package = pkgs.sarasa-gothic;
+    };
+
     iconTheme = {
       name = "Papirus-Dark";
       package = pkgs.papirus-icon-theme;
@@ -212,6 +228,34 @@
       name = "Bibata-Modern-Classic";
       package = pkgs.bibata-cursors;
       size = 32;
+    };
+  };
+
+  qt = {
+    enable = true;
+    platformTheme.name = "qtct";
+    style.name = "kvantum";
+
+    qt5ctSettings = {
+      Appearance = {
+        style = "kvantum";
+        standard_dialogs = "default";
+      };
+      Fonts = {
+        fixed = "\"Maple Mono Normal NF CN,16\"";
+        general = "\"Sarasa UI SC,16\"";
+      };
+    };
+
+    qt6ctSettings = {
+      Appearance = {
+        style = "kvantum";
+        standard_dialogs = "default";
+      };
+      Fonts = {
+        fixed = "\"Maple Mono Normal NF CN,16\"";
+        general = "\"Sarasa UI SC,16\"";
+      };
     };
   };
 
@@ -268,11 +312,17 @@
     };
     starship = {
       enable = true;
-      presets = [ "gruvbox-rainbow" ];
+      presets = [ "catppuccin-powerline" ];
       settings = {
         add_newline = false;
         directory.truncation_length = 4;
-        palette = lib.mkForce "gruvbox_dark";
+
+        line_break.disabled = false;
+
+        character = {
+          success_symbol = "[](bold fg:green)";
+          error_symbol = "[](bold fg:red)";
+        };
       };
     };
     zed-editor = {
@@ -699,6 +749,11 @@
     };
     noctalia.settings = {
       accessibility.ui_scale = 1.25;
+      theme = {
+        mode = "dark";
+        source = "builtin";
+        builtin = "Catppuccin";
+      };
       audio = {
         enable_overdrive = true;
         enable_sounds = true;
@@ -750,6 +805,7 @@
       dock = {
         active_monitor_only = true;
         auto_hide = true;
+        background_opacity = 0.85;
         enabled = true;
         icon_size = 64;
         launcher_position = "start";
@@ -785,7 +841,11 @@
         };
       };
 
-      notification.layer = "overlay";
+      notification = {
+        background_opacity = 0.9;
+        layer = "overlay";
+      };
+      osd.background_opacity = 0.9;
       plugins.enabled = [
         "noctalia/bongocat"
         "rxtsel/portctl"
@@ -918,48 +978,5 @@
     bun.enable = true;
     gradle.enable = true;
     rclone.enable = true;
-  };
-  stylix = {
-    enable = true;
-    autoEnable = true;
-    image = pkgs.fetchurl {
-      url = "https://github.com/MCSeekeri/storage/raw/main/wallpaper/ahh_a_snake.jpg";
-      sha256 = "1gifgvnp5dr0hzj1nif5448jd4vclppnfw1msvxyicb4m1k1hibm";
-    }; # https://www.deviantart.com/chasingartwork/art/ahh-a-snake-383715432
-    polarity = "dark";
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/ayu-dark.yaml";
-    opacity = {
-      terminal = 0.85;
-      desktop = 0.85;
-      popups = 0.9;
-    };
-    fonts = {
-      sizes = {
-        applications = 16;
-        desktop = 16;
-        popups = 16;
-        terminal = 16;
-      };
-      sansSerif = {
-        package = pkgs.sarasa-gothic;
-        name = "Sarasa UI SC";
-      };
-      serif = {
-        package = pkgs.source-han-serif;
-        name = "Source Han Serif SC";
-      };
-      monospace = {
-        package = pkgs.maple-mono.Normal-NF-CN-unhinted;
-        name = "Maple Mono Normal NF CN";
-      };
-      emoji = {
-        package = pkgs.noto-fonts-color-emoji;
-        name = "Noto Color Emoji";
-      };
-    };
-    targets = {
-      gtk.enable = false;
-      kde.enable = false;
-    };
   };
 }

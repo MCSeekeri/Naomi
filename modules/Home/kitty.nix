@@ -4,6 +4,7 @@
     enableGitIntegration = true;
     shellIntegration.mode = null;
     settings = {
+      background_opacity = "0.85";
       scrollback_pager_history_size = 100;
       enable_audio_bell = false; # 防止把自己吓一跳，如果你好奇，输入 wall 随便什么。
       update_check_interval = 0;

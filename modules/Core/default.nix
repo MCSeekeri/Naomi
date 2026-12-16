@@ -17,6 +17,7 @@
     "${self}/modules/Hardware"
     ./avahi.nix
     ./boot.nix
+    ./catppuccin.nix
     ./failsafe.nix
     ./fonts.nix
     ./i18n.nix
@@ -25,7 +26,6 @@
     ./podman.nix
     ./programs.nix
     ./sops.nix
-    ./stylix.nix
     ./ssh.nix
     ./tailscale.nix
     ./users.nix

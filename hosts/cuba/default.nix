@@ -1,7 +1,6 @@
 {
   lib,
   pkgs,
-  inputs,
   self,
   modulesPath,
   ...
@@ -41,7 +40,6 @@ in
 {
   imports = [
     (modulesPath + "/installer/cd-dvd/installation-cd-minimal.nix")
-    inputs.stylix.nixosModules.stylix
     "${self}/modules/Core/avahi.nix"
     "${self}/modules/Core/ssh.nix"
     "${self}/modules/Core/nix.nix"
@@ -154,13 +152,6 @@ in
       network-status
     ];
     enableAllTerminfo = true;
-  };
-
-  stylix = {
-    enable = true;
-    autoEnable = true;
-    base16Scheme = "${pkgs.base16-schemes}/share/themes/dracula.yaml";
-    targets.kmscon.enable = false;
   };
 
   # https://github.com/NixOS/nixpkgs/issues/219239

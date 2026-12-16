@@ -15,6 +15,10 @@
     fish.enable = true;
     plasma = {
       enable = true;
+      workspace = {
+        colorScheme = "BreezeDark";
+        wallpaper = "${pkgs.hyprland}/share/hypr/wall2.png";
+      };
       configFile = {
         "klipperrc"."General"."IgnoreImages" = false; # 剪切板，伟大，无需多言
         "klipperrc"."General"."MaxClipItems" = 150;
@@ -26,10 +30,5 @@
         "kwinrc"."Xwayland"."Scale" = 1.25;
       };
     };
-  };
-  stylix = {
-    enable = true;
-    autoEnable = true;
-    image = "${pkgs.hyprland}/share/hypr/wall2.png";
   };
 }

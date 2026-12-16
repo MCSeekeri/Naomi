@@ -50,8 +50,6 @@
               Font = "Sarasa UI SC 16";
               MenuFont = "Sarasa UI SC 14";
               TrayFont = "Sarasa UI SC 14";
-              Theme = "FluentLight-solid";
-              DarkTheme = "FluentDark-solid";
               PerScreenDPI = "True";
             };
           };

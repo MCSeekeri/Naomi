@@ -92,8 +92,15 @@
       source-sans
       material-design-icons
       font-awesome
+      maple-mono.Normal-NF-CN-unhinted
       sarasa-gothic
     ];
+    fontconfig.defaultFonts = {
+      sansSerif = [ "Sarasa UI SC" ];
+      serif = [ "Source Han Serif SC" ];
+      monospace = [ "Maple Mono Normal NF CN" ];
+      emoji = [ "Noto Color Emoji" ];
+    };
   };
 
   environment.systemPackages = with pkgs; [

@@ -12,6 +12,7 @@
             "extensions.autoDisableScopes" = 0;
             "extensions.update.autoUpdateDefault" = false;
             "extensions.update.enabled" = false;
+            "extensions.webextensions.ExtensionStorageIDB.enabled" = true;
 
             # Securefox
             "browser.sessionstore.interval" = 60000;
@@ -55,11 +56,11 @@
               tampermonkey
               multi-account-containers
               temporary-containers-plus
+              biliflashdrop
             ];
           };
         };
       };
     };
   };
-  stylix.targets.librewolf.profileNames = [ "user" ];
 }
