@@ -292,8 +292,22 @@
         TIMELINE_LIMIT_YEARLY = 0;
       };
     };
-    displayManager = {
-      ly.enable = true;
+    displayManager.noctalia-greeter = {
+      enable = true;
+      passwordlessSyncUsers = [ "mcseekeri" ];
+      cursorTheme = {
+        package = pkgs.bibata-cursors;
+        name = "Bibata-Modern-Classic";
+      };
+      settings = {
+        cursor.size = 32;
+        keyboard = {
+          layout = "us";
+          numlock = true;
+        };
+        session.default = "Umbriel";
+        user.default = "mcseekeri";
+      };
     };
 
     fwupd.enable = true;
