@@ -33,6 +33,18 @@
     inputs.nur.legacyPackages.x86_64-linux.repos.MCSeekeri.nixosModules.luker
   ];
 
+  virtualisation.oci-containers.containers.cowrie = {
+    environmentFiles = [ config.sops.secrets.cowrie_env.path ];
+    environment = {
+      COWRIE_OUTPUT_ABUSEIPDB_DUMP_PATH = "/cowrie/cowrie-git/var/lib/cowrie/abuseipdb";
+      COWRIE_OUTPUT_ABUSEIPDB_ENABLED = "yes";
+      COWRIE_OUTPUT_DSHIELD_ENABLED = "yes";
+      COWRIE_OUTPUT_MALSHARE_ENABLED = "yes";
+      COWRIE_OUTPUT_TELEGRAM_ENABLED = "yes";
+      COWRIE_OUTPUT_VIRUSTOTAL_ENABLED = "yes";
+    };
+  };
+
   networking = {
     hostName = "galzburg";
     firewall = {
@@ -167,6 +179,11 @@
 
   sops = {
     secrets = {
+      cowrie_env = {
+        sopsFile = "${self}/secrets/hosts/galzburg/cowrie.env";
+        format = "dotenv";
+        key = "";
+      };
       masterKey = {
         sopsFile = "${self}/secrets/hosts/galzburg/meilisearch.yaml";
         key = "masterKey";

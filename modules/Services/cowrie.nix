@@ -9,19 +9,21 @@
     ports = [
       "22:22/tcp"
       "23:23/tcp"
-      "127.0.0.1:9000:9000/tcp"
     ];
     volumes = [
       "cowrie-etc:/cowrie/cowrie-git/etc"
       "cowrie-var:/cowrie/cowrie-git/var"
       "cowrie-fs:/cowrie/cowrie-git/honeyfs"
     ];
-    environment = lib.mkDefault {
+    environment = {
       COWRIE_STDOUT = "yes";
       COWRIE_HONEYPOT_HOSTNAME = config.networking.hostName;
-      COWRIE_SHELL_KERNEL_VERSION = "2.6.32-71.el6.x86_64";
-      COWRIE_SHELL_KERNEL_BUILD_STRING = "#1 SMP Fri May 20 03:43:02 2011";
-      COWRIE_SHELL_SSH_VERSION = "OpenSSH_5.3p1, OpenSSL 1.0.0 29 Mar 2010"; # 用 ssh-audit 能看出来问题，没法精确模拟陈年 CentOS
+      COWRIE_HONEYPOT_SENSOR_NAME = "${config.networking.hostName}-cowrie";
+      COWRIE_HONEYPOT_DOWNLOAD_LIMIT_SIZE = "52428800";
+      COWRIE_HONEYPOT_TTYLOG_MIN_FREE = "2147483648";
+      COWRIE_SHELL_KERNEL_VERSION = "2.6.32-754.35.1.el6.x86_64";
+      COWRIE_SHELL_KERNEL_BUILD_STRING = "#1 SMP Sat Nov 7 12:42:14 UTC 2020";
+      COWRIE_SHELL_SSH_VERSION = "OpenSSH_5.3p1, OpenSSL 1.0.1e-fips 11 Feb 2013"; # 用 ssh-audit 能看出来问题，没法精确模拟陈年 CentOS
       COWRIE_SSH_LISTEN_ENDPOINTS = "tcp:22:interface=0.0.0.0";
       COWRIE_SSH_VERSION = "SSH-2.0-OpenSSH_5.3";
       COWRIE_SSH_AUTH_KEYBOARD_INTERACTIVE_ENABLED = "yes";
@@ -30,7 +32,6 @@
       COWRIE_SSH_MACS = "hmac-sha1,hmac-md5,hmac-sha1-96";
       COWRIE_TELNET_ENABLED = "yes";
       COWRIE_TELNET_LISTEN_ENDPOINTS = "tcp:23:interface=0.0.0.0";
-      COWRIE_OUTPUT_PROMETHEUS_ENABLED = "yes";
     };
     extraOptions = [
       "--cap-add=NET_BIND_SERVICE"
@@ -48,5 +49,9 @@
     ];
   };
 
-  systemd.services.podman-cowrie.serviceConfig.TimeoutStartSec = lib.mkForce "5min";
+  systemd.services.podman-cowrie = {
+    after = [ "sops-nix.service" ];
+    wants = [ "sops-nix.service" ];
+    serviceConfig.TimeoutStartSec = lib.mkForce "5min";
+  };
 }
