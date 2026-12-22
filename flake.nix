@@ -128,6 +128,7 @@
               home-manager
               nh
               nixfmt
+              nixd
               libressl # openssl rand -hex 64
               nix-melt
               nix-tree

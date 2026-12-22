@@ -58,6 +58,7 @@
       libressl
       git-filter-repo
       mcp-nixos
+      nixd
       nur.repos.trev.chrome-devtools-mcp
       nur.repos.MCSeekeri.workbuddy
       # 常用工具

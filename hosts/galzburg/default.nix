@@ -480,11 +480,6 @@
     openssh.ports = [ 16489 ];
     # 偷车偷车，像江水东流
 
-    tailscale = {
-      useRoutingFeatures = "both";
-      extraSetFlags = [ "--advertise-exit-node" ];
-    };
-
     journald.settings.Journal = {
       SystemMaxUse = "64M";
       SystemMaxFileSize = "8M";

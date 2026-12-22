@@ -39,7 +39,7 @@ jobs:
         run: |
           set -euo pipefail
           curl --proto '=https' --tlsv1.2 -fsSL \
-            https://install.determinate.systems/nix | bash -s -- install linux \
+            https://channels.nixos.org/nix-latest/nix-installer | sh -s -- install linux \
             --extra-conf "sandbox = false" \
             --init none \
             --no-confirm

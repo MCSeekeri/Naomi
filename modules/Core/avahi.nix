@@ -8,5 +8,14 @@
       publish-addresses = lib.mkDefault true;
       publish-domain = lib.mkDefault true;
     };
+    settings.server.deny-interfaces = lib.mkDefault [
+      "cni*"
+      "dae*"
+      "flannel*"
+      "podman*"
+      "tailscale*"
+      "veth*"
+      "virbr*"
+    ];
   };
 }
