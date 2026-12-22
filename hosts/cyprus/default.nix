@@ -74,7 +74,7 @@
 
         [keybinds]
         "Mod+T" = "spawn kitty"
-        "Mod+E" = "spawn nautilus"
+          "Mod+E" = "spawn luciole"
 
         "Mod+R" = "spawn noctalia msg panel-toggle launcher"
         "Mod+V" = "spawn noctalia msg panel-toggle clipboard"

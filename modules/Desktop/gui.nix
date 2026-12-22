@@ -57,10 +57,6 @@
     dconf.enable = true;
     gnome-disks.enable = true;
     seahorse.enable = true;
-    nautilus-open-any-terminal = {
-      enable = true;
-      terminal = "kitty";
-    };
   };
   services = {
     udev.extraRules = ''
@@ -83,6 +79,7 @@
 
   xdg.portal = {
     enable = true;
+    extraPortals = [ pkgs.luciole ];
   };
   security.rtkit.enable = true;
   fonts = {
@@ -118,7 +115,6 @@
     gnome-text-editor
     kitty
     loupe
-    nautilus
     pavucontrol
     playerctl
     sushi

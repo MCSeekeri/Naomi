@@ -30,6 +30,7 @@
     packages = with pkgs; [
       # 桌面应用
       qq
+      luciole
       wpsoffice-cn
       kdePackages.kleopatra
       anki-bin
@@ -107,7 +108,7 @@
   xdg.mimeApps = {
     enable = true;
     defaultApplications = {
-      "inode/directory" = "org.gnome.Nautilus.desktop";
+      "inode/directory" = "dev.noctalia.luciole.desktop";
 
       "text/html" = "librewolf.desktop";
       "text/xml" = "librewolf.desktop";

@@ -68,7 +68,7 @@ layer-rule {
 }
 binds {
     Mod+E {
-        spawn "nautilus"
+        spawn "luciole"
     }
     Mod+T {
         spawn "kitty"
