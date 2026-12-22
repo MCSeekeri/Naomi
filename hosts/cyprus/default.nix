@@ -29,7 +29,6 @@
     "${self}/modules/Desktop/extra-fonts.nix"
     "${self}/modules/Desktop/appimage.nix"
 
-    "${self}/modules/Services/archisteamfarm.nix"
     "${self}/modules/Services/dae"
     "${self}/modules/Services/geph.nix"
     "${self}/modules/Services/hindsight.nix"

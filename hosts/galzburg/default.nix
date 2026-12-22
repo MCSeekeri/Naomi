@@ -896,32 +896,9 @@
         Restart = "on-failure";
         RestartSec = "15min";
       };
-      asf-claim-points = {
-        description = "领取 Steam 点数商店免费物品";
-        after = [ "archisteamfarm.service" ];
-        wants = [ "archisteamfarm.service" ];
-        serviceConfig = {
-          Type = "oneshot";
-          ExecStart = pkgs.writeShellScript "asf-claim-points" ''
-            ${pkgs.curl}/bin/curl -fsS -m 60 \
-              --retry 3 --retry-connrefused --retry-delay 10 \
-              -X POST \
-              -H "Content-Type: application/json" \
-              --data-binary '{"Command":"CPI ASF"}' \
-              http://127.0.0.1:1242/Api/Command
-          '';
-        };
-      };
     };
     timers = {
       "restic-backups-galzburg".unitConfig.X-OnlyManualStart = lib.mkForce false;
-      asf-claim-points = {
-        wantedBy = [ "timers.target" ];
-        timerConfig = {
-          OnCalendar = "*-*-* 06:00:00";
-          Persistent = true;
-        };
-      };
     };
   };
 }
