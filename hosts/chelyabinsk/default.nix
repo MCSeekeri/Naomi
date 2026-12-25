@@ -19,7 +19,6 @@ in
 
     "${self}/modules/Services/cloudflared.nix"
     "${self}/modules/Services/caddy.nix"
-    "${self}/modules/Services/geph.nix"
     "${self}/modules/Services/mysql.nix"
     "${self}/modules/Services/postgresql.nix"
     "${self}/users/remote"

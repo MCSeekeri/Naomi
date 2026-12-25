@@ -139,7 +139,6 @@ in
       pkgs.jq
       pkgs.nixos-facter
       pkgs.bore-cli
-      pkgs.geph
       pkgs.clash-rs
       pkgs.proxychains-ng
       pkgs.dae

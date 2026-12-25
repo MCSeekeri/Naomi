@@ -145,7 +145,7 @@
         age
         sops
         # 文件系统
-        sshfs
+        sshfs-fuse
         # Nix 相关
         nix-tree
         # 终端优化
