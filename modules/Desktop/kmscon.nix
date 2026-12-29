@@ -7,7 +7,7 @@
     enable = true;
     config = lib.mkDefault {
       font-name = "Maple Mono Normal NF CN";
-      font-size = 16;
+      font-size = 32;
       hwaccel = true;
     };
   };

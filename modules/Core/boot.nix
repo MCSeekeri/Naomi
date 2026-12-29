@@ -1,5 +1,12 @@
-{ lib, pkgs, ... }: {
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
+{
   environment.systemPackages = [ pkgs.sbctl ];
+  services.bootvine.enable = lib.mkIf (lib.isAttended config) (lib.mkDefault true);
   boot = {
     # efi.canTouchEfiVariables = false;
     # 在部分 EFI 分区不可修改的设备上需要这个选项
