@@ -10,8 +10,6 @@
       prismlauncher
       mcaselector
       packwiz
-      zulu17
-      zulu25
     ];
   };
 }

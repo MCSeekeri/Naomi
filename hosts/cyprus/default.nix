@@ -11,7 +11,6 @@
     "${self}/modules/Core"
     "${self}/modules/Core/prc.nix"
 
-    "${self}/modules/Server/clamav.nix"
     "${self}/modules/Server/virt/libvirt.nix"
     # "${self}/modules/Server/virt/virtualbox.nix"
 
@@ -221,8 +220,8 @@
       device = "/dev/disk/by-label/BOOT";
       fsType = "vfat";
       options = [
-        "fmask=0022"
-        "dmask=0022"
+        "fmask=0077"
+        "dmask=0077"
       ];
     };
 
@@ -322,14 +321,6 @@
     };
     smartd.enable = true;
 
-    k3s = {
-      enable = true;
-      extraFlags = [
-        "--write-kubeconfig-mode=0640"
-        "--write-kubeconfig-group=k3s"
-      ];
-    };
-
     restic.backups.cyprus = lib.mkResticBackup {
       repository = "s3:https://e948fb59c8aa2a756017549554f66d6a.r2.cloudflarestorage.com/cyprus";
       passwordFile = config.sops.secrets.restic_password.path;
@@ -388,7 +379,6 @@
 
   environment = {
     sessionVariables = {
-      KUBECONFIG = "/etc/rancher/k3s/k3s.yaml";
       CUDA_PATH = "${pkgs.cudaPackages.cudatoolkit}";
     };
     systemPackages = [

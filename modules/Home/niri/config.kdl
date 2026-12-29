@@ -47,7 +47,7 @@ window-rule {
     default-floating-position x=10 y=10 relative-to="bottom-right"
 }
 window-rule {
-    match app-id="librewolf" title="^(画中画|Picture-in-Picture)$"
+    match title="^(画中画|Picture-in-Picture|Picture in picture)($| )"
     open-floating true
 }
 layer-rule {

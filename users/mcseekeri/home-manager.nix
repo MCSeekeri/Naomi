@@ -54,6 +54,12 @@
       lucky-commit
       nodejs
       yarn-berry
+      rustc
+      clippy
+      rustfmt
+      rust-analyzer
+      cargo-xwin
+      ruff
       imhex
       libressl
       git-filter-repo
@@ -252,6 +258,12 @@
     brightness = 0.9
     contrast = 0.9
     saturation = 1.1
+
+    [[window_rule]]
+    match.title = "^(画中画|Picture-in-Picture|Picture in picture)($| )"
+    default_floating = true
+    default_maximize = false
+    default_position = { x = 20, y = 20, anchor = "bottom_right" }
   '';
 
   xdg.dataFile = {
@@ -265,9 +277,19 @@
       patch:
         menu/page_size: 9
         translator/packs: [zhwiki, moegirl]
-        translator/enable_correction: true
         translator/max_homophones: 4
         translator/max_homographs: 2
+        speller/algebra:
+          - erase/^hm$/
+          - erase/^m$/
+          - erase/^n$/
+          - erase/^ng$/
+          - abbrev/^([a-z]).+$/$1/
+          - abbrev/^([zcs]h).+$/$1/
+          - derive/^([nl])ve$/$1ue/
+          - derive/^([jqxy])u/$1v/
+          - derive/^([nl])ue$/$1ve/
+          - derive/^([jqxy])v/$1u/
         key_binder/bindings/+:
           - { when: paging, accept: comma, send: Page_Up }
           - { when: has_menu, accept: period, send: Page_Down }
@@ -344,28 +366,6 @@
   programs = {
     home-manager.enable = true;
 
-    pi-coding-agent = {
-      enable = true;
-      package = pkgs.pi-coding-agent;
-      extraPackages = [
-        pkgs.nodejs
-        pkgs.bun
-      ];
-      settings = {
-        defaultTools = [
-          "+codemode"
-          "+grep"
-          "+find"
-          "+ls"
-        ];
-
-        packages = [
-          "npm:pi-web-access"
-          "npm:pi-lens"
-        ];
-      };
-    };
-
     bash.enable = true;
     cargo.enable = true;
     aria2 = {
@@ -399,6 +399,8 @@
           success_symbol = "[](bold fg:green)";
           error_symbol = "[](bold fg:red)";
         };
+
+        cmd_duration.show_notifications = false;
       };
     };
     zed-editor = {
