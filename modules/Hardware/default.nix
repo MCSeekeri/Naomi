@@ -106,7 +106,7 @@ in
 
     hardware = lib.mkMerge [
       {
-        enableAllFirmware = lib.mkDefault true;
+        enableRedistributableFirmware = lib.mkDefault (!isServer && cpuType != "qemu");
         cpu = {
           intel.updateMicrocode = lib.mkIf (cpuType == "intel") true;
           amd.updateMicrocode = lib.mkIf (cpuType == "amd") true;
@@ -166,9 +166,13 @@ in
 
     boot = {
       kernelParams = lib.flatten (
-        lib.optionals (cpuType == "intel") [ "intel_iommu=on" ]
+        lib.optionals (cpuType == "intel") [
+          "intel_iommu=on"
+          "iommu=pt"
+        ]
         ++ lib.optionals (cpuType == "amd") [
           "amd_iommu=on"
+          "iommu=pt"
           "amd_pstate=active"
         ]
         ++ lib.optionals (!isServer) [
@@ -198,7 +202,7 @@ in
       })
       (lib.mkIf (!isServer) {
         udev.extraRules = ''
-          ACTION=="add", SUBSYSTEM=="block", KERNEL=="nvme*n*", ATTR{queue/read_ahead_kb}="1024"
+          ACTION=="add", SUBSYSTEM=="block", KERNEL=="nvme*n*", ENV{DEVTYPE}=="disk", ATTR{queue/read_ahead_kb}="1024"
         '';
       })
       (lib.mkIf (hasDgpu && lib.hasGui config) { switcherooControl.enable = lib.mkDefault true; })

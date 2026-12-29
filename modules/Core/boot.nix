@@ -20,6 +20,8 @@
       # Alt+SysRq+f 触发 OOM Killer
       # 如果还救不回来，那就 Reboot Even If System Utterly Broken
       "vm.max_map_count" = 2147483642;
+      "vm.dirty_bytes" = lib.mkDefault 536870912;
+      "vm.dirty_background_bytes" = lib.mkDefault 67108864;
       "kernel.panic" = 15; # 内核恐慌 15 秒之后重启
     };
   };

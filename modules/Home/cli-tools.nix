@@ -10,7 +10,6 @@ in
 {
   home.packages = with pkgs; [
     upx
-    git-ignore
     trufflehog # 查找文件或仓库中的敏感信息
     curlie
     # noti # fish done
@@ -31,6 +30,7 @@ in
     yq-go
     just
     watchexec
+    usbeehive
   ];
   programs = {
     fish.shellAbbrs = shortcuts;

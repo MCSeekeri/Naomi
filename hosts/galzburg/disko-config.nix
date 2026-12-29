@@ -39,6 +39,15 @@
                     ];
                     mountpoint = "/nix";
                   };
+                  "swap" = {
+                    mountOptions = [ "noatime" ];
+                    mountpoint = "/swap";
+                    swap.file = {
+                      path = "swapfile";
+                      size = "4G";
+                      priority = 5;
+                    };
+                  };
                 };
               };
             };

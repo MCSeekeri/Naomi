@@ -44,6 +44,7 @@
       enable = true;
       initExtra = lib.mkAfter ''
         if type -t flyline &>/dev/null; then
+          flyline history --backend flyline
           flyline key bind Ctrl+r 'always=runBashCommand(__atuin_widget_run)'
           flyline key bind Up 'editingBufferMode+cursorOnFirstLine=runBashCommand("__atuin_history --shell-up-key-binding --keymap-mode=emacs")'
         fi
