@@ -68,6 +68,10 @@
       nixos-anywhere
       restic
       cf
+      xdg-terminal-exec
+      (writeShellScriptBin "x-terminal-emulator" ''
+        exec ${pkgs.nur.repos.MCSeekeri.tern}/bin/tern "$@"
+      '')
     ];
     # ++ (lib.pipe kdePackages.sources [
     #   builtins.attrNames
@@ -85,6 +89,8 @@
     sessionVariables = {
       XCURSOR_THEME = "Bibata-Modern-Classic";
       XCURSOR_SIZE = "32";
+      TERMINAL = "tern";
+      BROWSER = "librewolf";
     };
   };
 
@@ -119,15 +125,59 @@
       "x-scheme-handler/about" = "librewolf.desktop";
       "x-scheme-handler/unknown" = "librewolf.desktop";
 
-      "audio/mpeg" = "mpv.desktop";
+      "text/plain" = "org.gnome.TextEditor.desktop";
+      "text/markdown" = "org.gnome.TextEditor.desktop";
+      "application/x-zerosize" = "org.gnome.TextEditor.desktop";
+      "application/x-shellscript" = "org.gnome.TextEditor.desktop";
+
+      "x-scheme-handler/mailto" = "thunderbird.desktop";
+      "message/rfc822" = "thunderbird.desktop";
+      "text/calendar" = "thunderbird.desktop";
+      "text/x-vcard" = "thunderbird.desktop";
+
+      "application/pdf" = "wps-office-pdf.desktop";
+      "application/rtf" = "wps-office-wps.desktop";
+      "text/rtf" = "wps-office-wps.desktop";
+      "application/msword" = "wps-office-wps.desktop";
+      "application/vnd.ms-word" = "wps-office-wps.desktop";
+      "application/vnd.openxmlformats-officedocument.wordprocessingml.document" =
+        "wps-office-wps.desktop";
+      "application/vnd.ms-excel" = "wps-office-et.desktop";
+      "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" = "wps-office-et.desktop";
+      "application/vnd.ms-powerpoint" = "wps-office-wpp.desktop";
+      "application/vnd.openxmlformats-officedocument.presentationml.presentation" =
+        "wps-office-wpp.desktop";
+      "application/vnd.oasis.opendocument.text" = "writer.desktop";
+      "application/vnd.oasis.opendocument.spreadsheet" = "calc.desktop";
+      "application/vnd.oasis.opendocument.presentation" = "impress.desktop";
+      "application/vnd.oasis.opendocument.graphics" = "draw.desktop";
+      "application/vnd.oasis.opendocument.formula" = "math.desktop";
+      "application/vnd.oasis.opendocument.base" = "base.desktop";
+
+      "application/x-bittorrent" = "org.qbittorrent.qBittorrent.desktop";
+      "x-scheme-handler/magnet" = "org.qbittorrent.qBittorrent.desktop";
+
+      "audio/aac" = "mpv.desktop";
       "audio/flac" = "mpv.desktop";
+      "audio/mp4" = "mpv.desktop";
+      "audio/mpeg" = "mpv.desktop";
       "audio/ogg" = "mpv.desktop";
       "audio/opus" = "mpv.desktop";
       "audio/wav" = "mpv.desktop";
+      "audio/webm" = "mpv.desktop";
+      "audio/x-m4a" = "mpv.desktop";
+      "audio/x-ms-wma" = "mpv.desktop";
+      "video/3gpp" = "mpv.desktop";
+      "video/mp2t" = "mpv.desktop";
       "video/mp4" = "mpv.desktop";
+      "video/mpeg" = "mpv.desktop";
+      "video/ogg" = "mpv.desktop";
       "video/quicktime" = "mpv.desktop";
       "video/webm" = "mpv.desktop";
+      "video/x-flv" = "mpv.desktop";
       "video/x-matroska" = "mpv.desktop";
+      "video/x-ms-wmv" = "mpv.desktop";
+      "video/x-msvideo" = "mpv.desktop";
 
       "image/avif" = "pix.desktop";
       "image/bmp" = "pix.desktop";
@@ -141,14 +191,38 @@
       "image/tiff" = "pix.desktop";
       "image/vnd.microsoft.icon" = "pix.desktop";
       "image/webp" = "pix.desktop";
+      "image/x-bmp" = "pix.desktop";
+      "image/x-icon" = "pix.desktop";
       "image/x-tga" = "pix.desktop";
+
+      "font/ttf" = "org.gnome.font-viewer.desktop";
+      "font/otf" = "org.gnome.font-viewer.desktop";
+      "font/woff" = "org.gnome.font-viewer.desktop";
+      "font/woff2" = "org.gnome.font-viewer.desktop";
 
       "application/zip" = "peazip.desktop";
       "application/x-7z-compressed" = "peazip.desktop";
+      "application/x-bzip2" = "peazip.desktop";
+      "application/x-compressed-tar" = "peazip.desktop";
+      "application/x-gzip" = "peazip.desktop";
       "application/x-rar" = "peazip.desktop";
       "application/x-tar" = "peazip.desktop";
+      "application/x-xz" = "peazip.desktop";
+      "application/x-zstd" = "peazip.desktop";
+
+      "x-scheme-handler/steam" = "steam.desktop";
+      "x-scheme-handler/steamlink" = "steam.desktop";
+      "x-scheme-handler/obsidian" = "md.obsidian.Obsidian.desktop";
+      "x-scheme-handler/spotify" = "spotify.desktop";
+      "x-scheme-handler/discord" = "vesktop.desktop";
+      "x-scheme-handler/tg" = "com.ayugram.desktop.desktop";
+      "x-scheme-handler/tonsite" = "com.ayugram.desktop.desktop";
+      "x-scheme-handler/element" = "element-desktop.desktop";
+      "x-scheme-handler/io.element.desktop" = "element-desktop.desktop";
     };
   };
+
+  xdg.configFile."xdg-terminal-exec/xdg-terminals.list".text = "so.stencil.tern.desktop\n";
 
   xdg.configFile."umbriel/config.toml".text = ''
     [include]
@@ -158,7 +232,7 @@
     files = [ "${config.xdg.configHome}/umbriel/host.toml" ]
 
     [general]
-    autostart = [ "noctalia", "fcitx5 -d" ]
+    autostart = [ "noctalia", "fcitx5 -d", "tern daemon --login" ]
     xwayland_native_resolution = true
 
     [effects]
@@ -554,7 +628,7 @@
     thunderbird = {
       enable = true;
     };
-    plasma = {
+    plasma = lib.mkIf osConfig.services.desktopManager.plasma6.enable {
       enable = true;
       overrideConfig = true;
       input = {
@@ -599,7 +673,7 @@
               iconTasks = {
                 launchers = [
                   "applications:org.kde.dolphin.desktop"
-                  "applications:kitty.desktop"
+                  "applications:so.stencil.tern.desktop"
                   "applications:librewolf.desktop"
                 ];
               };
@@ -711,8 +785,8 @@
           "DialogIcons"."Size" = 48;
           "DirSelect Dialog"."DirSelectDialog Size" = "1292,596";
           "General" = {
-            "TerminalApplication" = "kitty";
-            "TerminalService" = "kitty.desktop";
+            "TerminalApplication" = "tern";
+            "TerminalService" = "so.stencil.tern.desktop";
           };
           "GeileDialog Settings"."Sort directories first" = true;
           "KFileDialog Settings" = {

@@ -30,6 +30,7 @@ spawn-at-startup "dbus-update-activation-environment" "--systemd" "--all"
 spawn-at-startup "systemctl" "--user" "import-environment" "DISPLAY" "WAYLAND_DISPLAY" "XDG_CURRENT_DESKTOP" "XDG_SESSION_DESKTOP" "XDG_SESSION_TYPE" "CLUTTER_BACKEND" "ELECTRON_OZONE_PLATFORM_HINT" "GTK_IM_MODULE" "GTK_USE_PORTAL" "QT_IM_MODULE" "QT_IM_MODULES" "SDL_IM_MODULE" "GLFW_IM_MODULE" "XMODIFIERS" "NIXOS_OZONE_WL" "SSH_AUTH_SOCK" "SSH_ASKPASS" "SSH_ASKPASS_REQUIRE"
 spawn-at-startup "fcitx5" "-d"
 spawn-at-startup "noctalia"
+spawn-at-startup "tern" "daemon" "--login"
 window-rule {
     match app-id=".*"
     background-effect {
@@ -71,7 +72,7 @@ binds {
         spawn "luciole"
     }
     Mod+T {
-        spawn "kitty"
+        spawn "tern"
     }
     Mod+D {
         toggle-overview
@@ -83,7 +84,7 @@ binds {
         spawn "noctalia" "msg" "panel-toggle" "clipboard"
     }
     Shift+F12 {
-        spawn "kitten" "quick-access-terminal"
+        spawn "tern" "quick"
     }
     Mod+Shift+L {
         spawn "noctalia" "msg" "session" "lock"

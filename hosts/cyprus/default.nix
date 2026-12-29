@@ -72,7 +72,8 @@
         border = "pulse"
 
         [keybinds]
-        "Mod+T" = "spawn kitty"
+        "Mod+T" = "spawn tern"
+        "Shift+F12" = "spawn tern quick"
           "Mod+E" = "spawn luciole"
 
         "Mod+R" = "spawn noctalia msg panel-toggle launcher"
