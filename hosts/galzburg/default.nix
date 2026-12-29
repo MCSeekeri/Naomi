@@ -447,12 +447,8 @@
           protocol = "socks";
           tag = "usque";
           settings = {
-            servers = [
-              {
-                address = "127.0.0.1";
-                port = 1080;
-              }
-            ];
+            address = "127.0.0.1";
+            port = 1080;
           };
         }
         {
@@ -460,8 +456,17 @@
           tag = "direct";
         }
         {
-          protocol = "blackhole";
+          protocol = "freedom";
           tag = "block";
+          settings = {
+            firewall = [
+              {
+                action = "block";
+                delay = 0;
+                logLevel = "none";
+              }
+            ];
+          };
         }
       ];
     };
@@ -876,9 +881,6 @@
           MemoryHigh = "1G";
           MemoryMax = "1500M";
           LoadCredential = "meili-key:${config.sops.secrets.masterKey.path}";
-          ExecStartPre = lib.mkAfter [
-            "${lib.getExe pkgs.replace-secret} '@MEILISEARCH_KEY@' '/run/credentials/misskey.service/meili-key' /run/misskey/default.json"
-          ];
         };
       };
       "restic-backups-galzburg".serviceConfig = {

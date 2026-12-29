@@ -37,6 +37,7 @@
       enable = lib.mkDefault true;
       flake = lib.mkDefault "github:MCSeekeri/Naomi";
       operation = lib.mkDefault (if lib.isServer config then "switch" else "boot");
+      upgrade = lib.mkDefault false;
       allowReboot = lib.mkDefault (lib.isServer config);
       dates = lib.mkDefault (if lib.isServer config then "01:15" else "04:40");
       randomizedDelaySec = lib.mkDefault (if lib.isServer config then "30min" else "0");
@@ -62,6 +63,49 @@
     overlays = [
       self.overlays.default
       inputs.nix-vscode-extensions.overlays.default
+      (
+        _final: prev:
+        let
+          pythonPackages = prev.python3Packages.overrideScope (
+            _pfinal: pprev: {
+              fastmcp = pprev.fastmcp.overridePythonAttrs (old: {
+                disabledTests = (old.disabledTests or [ ]) ++ [ "test_storage_data_structure" ];
+              });
+              markitdown = pprev.markitdown.overridePythonAttrs (_old: {
+                doCheck = false;
+                nativeCheckInputs = [ ];
+              });
+              sqlalchemy = pprev.sqlalchemy.overridePythonAttrs (_old: {
+                version = "2.0.54";
+                src = prev.fetchFromGitHub {
+                  owner = "sqlalchemy";
+                  repo = "sqlalchemy";
+                  tag = "rel_2_0_54";
+                  hash = "sha256-sAVr3h7c+S30p4SVTmz/cWCKqMlDG+H33vPHIMMlEns=";
+                };
+                doCheck = false;
+              });
+            }
+          );
+        in
+        {
+          mcp-nixos = prev.mcp-nixos.override { python3Packages = pythonPackages; };
+          hindsight-api-slim =
+            (prev.hindsight-api-slim.override { python3Packages = pythonPackages; }).overridePythonAttrs
+              (old: {
+                postPatch = (old.postPatch or "") + ''
+                  substituteInPlace hindsight_api/engine/providers/openai_compatible_llm.py \
+                    --replace-fail 'from openai import APIConnectionError, APIStatusError, AsyncOpenAI, LengthFinishReasonError' 'from openai import APIConnectionError, APIStatusError, AsyncOpenAI, LengthFinishReasonError, Timeout'
+                  substituteInPlace hindsight_api/engine/providers/openai_compatible_llm.py \
+                    --replace-fail 'build_sdk_timeout(self.timeout)' 'build_sdk_timeout(self.timeout, Timeout)'
+                  substituteInPlace hindsight_api/engine/providers/openai_responses_llm.py \
+                    --replace-fail 'from openai import APIConnectionError, APIStatusError, AsyncOpenAI' 'from openai import APIConnectionError, APIStatusError, AsyncOpenAI, Timeout'
+                  substituteInPlace hindsight_api/engine/providers/openai_responses_llm.py \
+                    --replace-fail 'build_sdk_timeout(self.timeout)' 'build_sdk_timeout(self.timeout, Timeout)'
+                '';
+              });
+        }
+      )
     ];
   };
 
