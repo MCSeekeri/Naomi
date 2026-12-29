@@ -146,13 +146,6 @@
   nixpkgs.overlays = [ (final: _prev: { luker = final.nur.repos.MCSeekeri.luker; }) ];
 
   nix = {
-    gc = {
-      options = "--delete-older-than 2d";
-    };
-    settings = {
-      max-jobs = 32;
-      cores = 4;
-    };
     buildMachines = [
       {
         hostName = "ThinkStation2";
@@ -488,6 +481,7 @@
       RateLimitIntervalSec = "30s";
       RateLimitBurst = 2000;
     };
+    harmonia.gc.deleteOlderThan = "2d";
     fail2ban = {
       maxretry = lib.mkForce 3;
       bantime = "12h";

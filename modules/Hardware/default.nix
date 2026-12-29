@@ -214,7 +214,7 @@ in
       })
     ];
 
-    systemd.services.nix-gc.serviceConfig =
+    systemd.services.harmonia-gc.serviceConfig =
       if isServer then
         {
           CPUSchedulingPolicy = "other";

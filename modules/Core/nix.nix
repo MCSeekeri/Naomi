@@ -10,12 +10,6 @@
     package = pkgs.nixVersions.latest;
     channel.enable = false;
     distributedBuilds = true;
-    gc = {
-      automatic = lib.mkDefault true;
-      dates = lib.mkDefault "daily";
-      options = lib.mkDefault "--delete-older-than 7d"; # 删除超过一周的垃圾文件，硬盘笑传之踩踩 Backup
-      persistent = lib.mkDefault true;
-    };
     optimise.automatic = lib.mkDefault (!config.boot.isContainer);
     settings = {
       extra-substituters = [ "https://nix.mcseekeri.com?priority=51" ];
@@ -32,7 +26,6 @@
       trusted-users = [ "@wheel" ];
       connect-timeout = 20;
       http-connections = 64;
-      max-substitution-jobs = 32; # 加速下载
       max-free = 5 * 1024 * 1024 * 1024;
       min-free = 1024 * 1024 * 1024;
       builders-use-substitutes = true;

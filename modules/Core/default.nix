@@ -129,6 +129,14 @@
       MaxRetentionSec = lib.mkDefault "1month";
     };
 
+    harmonia.gc = {
+      enable = lib.mkDefault true;
+      automatic = lib.mkDefault true;
+      dates = lib.mkDefault "daily";
+      deleteOlderThan = lib.mkDefault "7d";
+      persistent = lib.mkDefault true;
+    };
+
     ananicy = lib.mkIf (lib.isAttended config) {
       enable = lib.mkDefault true;
       package = pkgs.ananicy-cpp;
