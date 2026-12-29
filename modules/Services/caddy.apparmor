@@ -1,0 +1,44 @@
+abi <abi/4.0>,
+
+include <tunables/global>
+
+profile caddy @CADDY_EXE@ flags=(attach_disconnected) {
+  include <abstractions/base>
+  include <abstractions/nameservice>
+  include <abstractions/openssl>
+
+  /nix/store/** mr,
+
+  /etc/caddy/ r,
+  /etc/caddy/** r,
+  /etc/ssl/certs/ r,
+  /etc/ssl/certs/** r,
+  /etc/machine-id r,
+  /var/lib/acme/ r,
+  /var/lib/acme/** r,
+  /var/lib/caddy/ rwk,
+  /var/lib/caddy/** rwk,
+  /var/log/caddy/ rwk,
+  /var/log/caddy/** rwk,
+  /var/www/ r,
+  /var/www/** r,
+  /run/phpfpm/ rw,
+  /run/phpfpm/** rw,
+  /run/systemd/notify rw,
+  /systemd/notify rw,
+
+  owner @{PROC}/@{pid}/cgroup r,
+  owner @{PROC}/@{pid}/mountinfo r,
+  /sys/fs/cgroup/**/{cpu.max,memory.max} r,
+
+  network inet stream,
+  network inet6 stream,
+  network inet dgram,
+  network inet6 dgram,
+  network unix stream,
+  network unix dgram,
+  network netlink raw,
+
+  capability net_bind_service,
+  capability net_admin,
+}
