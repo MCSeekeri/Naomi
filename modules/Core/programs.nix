@@ -40,7 +40,9 @@
       enable = lib.mkDefault true;
       # clean.enable = true; # 和 nix.gc 不共存
     };
-    flyline.enable = true;
+    bash.interactiveShellInit = lib.mkAfter ''
+      enable -f ${pkgs.flyline}/lib/libflyline${pkgs.stdenv.hostPlatform.extensions.sharedLibrary} flyline
+    '';
     fish = {
       enable = lib.mkDefault true; # 比 zsh 更好，可惜不兼容 bash
       useBabelfish = lib.mkDefault true; # 啥
@@ -149,8 +151,8 @@
         # Nix 相关
         nix-tree
         # 终端优化
+        flyline
         killall
-        fd
         dust
         gron
         procs

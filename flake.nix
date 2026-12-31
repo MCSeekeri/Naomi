@@ -83,11 +83,6 @@
       };
     };
 
-    flyline = {
-      url = "github:HalFrgrd/flyline";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     llm-agents = {
       url = "github:numtide/llm-agents.nix";
       inputs = {
