@@ -23,5 +23,7 @@
     fish.enable = true;
     pnpm.enable = true;
     rclone.enable = true;
+    fd.enable = true;
+    ripgrep.enable = true;
   };
 }

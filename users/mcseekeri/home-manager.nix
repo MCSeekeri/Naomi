@@ -33,7 +33,6 @@
       luciole
       wpsoffice-cn
       kdePackages.kleopatra
-      anki-bin
       ayugram-desktop
       qbittorrent-enhanced
       pix
@@ -45,7 +44,6 @@
       monero-gui
       # 主题
       # 游戏娱乐
-      vlc
       splayer-next
       scanmem
       bs-manager
@@ -53,7 +51,6 @@
       nixpkgs-review
       lucky-commit
       nodejs
-      yarn-berry
       rustc
       clippy
       rustfmt
@@ -74,7 +71,6 @@
       nixos-anywhere
       restic
       cf
-      xdg-terminal-exec
       (writeShellScriptBin "x-terminal-emulator" ''
         exec ${pkgs.nur.repos.MCSeekeri.tern}/bin/tern "$@"
       '')
@@ -228,7 +224,10 @@
     };
   };
 
-  xdg.configFile."xdg-terminal-exec/xdg-terminals.list".text = "so.stencil.tern.desktop\n";
+  xdg.terminal-exec = {
+    enable = true;
+    settings.default = [ "so.stencil.tern.desktop" ];
+  };
 
   xdg.configFile."umbriel/config.toml".text = ''
     [include]
@@ -366,6 +365,7 @@
   programs = {
     home-manager.enable = true;
 
+    anki.enable = true;
     bash.enable = true;
     cargo.enable = true;
     aria2 = {

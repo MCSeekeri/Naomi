@@ -128,7 +128,6 @@
         gnused
         gawk
         goawk
-        ripgrep
         jaq
         progress
         hexyl

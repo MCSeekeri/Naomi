@@ -33,6 +33,8 @@ in
     usbeehive
   ];
   programs = {
+    fd.enable = true;
+    ripgrep.enable = true;
     fish.shellAbbrs = shortcuts;
     bash.shellAliases = shortcuts;
 
