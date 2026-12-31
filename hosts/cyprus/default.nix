@@ -10,6 +10,7 @@
   imports = [
     "${self}/modules/Core"
     "${self}/modules/Core/prc.nix"
+    "${self}/modules/Hardware/gpu-unlock.nix"
 
     "${self}/modules/Server/virt/libvirt.nix"
     # "${self}/modules/Server/virt/virtualbox.nix"
@@ -142,14 +143,11 @@
         intelBusId = "PCI:0@0:2:0";
         nvidiaBusId = "PCI:1@0:0:0";
       };
-      powerManagement = {
-        enable = true;
-        finegrained = true;
-      };
     };
   };
   boot = {
     loader.limine.secureBoot.enable = true;
+    extraModprobeConfig = "options nvidia NVreg_DynamicPowerManagement=0x00";
     initrd = {
       availableKernelModules = [
         "xhci_pci"
