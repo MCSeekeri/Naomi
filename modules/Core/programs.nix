@@ -93,6 +93,7 @@
     };
     compsize.enable = lib.mkDefault (lib.hasBtrfs config);
     partition-manager.enable = lib.mkDefault (lib.hasGui config);
+    vlc = lib.mkIf (lib.hasGui config) { enable = true; };
     chromium = lib.mkIf (lib.hasGui config) {
       enable = true;
       extraOpts = {

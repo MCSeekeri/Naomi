@@ -38,7 +38,7 @@
       operation = lib.mkDefault (if lib.isServer config then "switch" else "boot");
       upgrade = lib.mkDefault false;
       allowReboot = lib.mkDefault (lib.isServer config);
-      dates = lib.mkDefault (if lib.isServer config then "01:15" else "04:40");
+      dates = lib.mkDefault (if lib.isServer config then "Sun 01:15" else "04:40");
       randomizedDelaySec = lib.mkDefault (if lib.isServer config then "30min" else "0");
       rebootWindow = {
         # 凌晨更新，提神醒脑

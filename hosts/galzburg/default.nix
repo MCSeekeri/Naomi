@@ -7,6 +7,25 @@
   modulesPath,
   ...
 }:
+let
+  xhttpProxy = name: path: port: ''
+    @${name} {
+      path ${path}*
+      query id=*
+    }
+    handle @${name} {
+      reverse_proxy h2c://127.0.0.1:${toString port} {
+        header_up X-Forwarded-For {http.vars.client_ip}
+        flush_interval -1
+        stream_close_delay 5m
+        @bad status 400
+        handle_response @bad {
+          error 404
+        }
+      }
+    }
+  '';
+in
 {
   imports = [
     ./disko-config.nix
@@ -168,6 +187,7 @@
 
   system = {
     stateVersion = "26.11";
+    autoUpgrade.dates = "Mon 01:15";
   };
 
   sops = {
@@ -522,21 +542,8 @@
           caddyExtraConfig = ''
             ${config.services.caddy.iisCamouflage.fragment}
 
-            handle /static* {
-              reverse_proxy h2c://127.0.0.1:30101 {
-                header_up X-Forwarded-For {http.vars.client_ip}
-                flush_interval -1
-                stream_close_delay 5m
-              }
-            }
-
-            handle /storage* {
-              reverse_proxy h2c://127.0.0.1:30102 {
-                header_up X-Forwarded-For {http.vars.client_ip}
-                flush_interval -1
-                stream_close_delay 5m
-              }
-            }
+            ${xhttpProxy "xhttpStatic" "/static" 30101}
+            ${xhttpProxy "xhttpStorage" "/storage" 30102}
           '';
         };
         openlist-sciadv = {
@@ -585,6 +592,8 @@
           "/var/lib/archisteamfarm"
           "/var/lib/davis"
           "/var/lib/misskey"
+          "/var/lib/openlist"
+          "/var/lib/openlist-sciadv"
         ];
         exclude = [
           "/var/lib/Luker/data/_cache"
@@ -717,20 +726,15 @@
             };
             "ea-app.mcseekeri.com" = {
               extraConfig = ''
-                handle /storage* {
-                  reverse_proxy h2c://127.0.0.1:30102 {
-                    header_up X-Forwarded-For {http.vars.client_ip}
-                    flush_interval -1
-                    stream_close_delay 5m
-                  }
-                }
+                ${xhttpProxy "xhttpStatic" "/static" 30101}
+                ${xhttpProxy "xhttpStorage" "/storage" 30102}
 
                 handle /static* {
-                  reverse_proxy h2c://127.0.0.1:30101 {
-                    header_up X-Forwarded-For {http.vars.client_ip}
-                    flush_interval -1
-                    stream_close_delay 5m
-                  }
+                  error 404
+                }
+
+                handle /storage* {
+                  error 404
                 }
 
                 handle /pages/* {

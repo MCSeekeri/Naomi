@@ -24,7 +24,6 @@
     "${self}/modules/Desktop/adb.nix"
     "${self}/modules/Desktop/waydroid.nix"
     "${self}/modules/Desktop/cups.nix"
-    "${self}/modules/Desktop/embedded.nix"
     "${self}/modules/Desktop/yubikey.nix"
     "${self}/modules/Desktop/extra-fonts.nix"
     "${self}/modules/Desktop/appimage.nix"

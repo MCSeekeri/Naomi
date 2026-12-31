@@ -11,6 +11,8 @@ let
     inputs.llm-agents.packages.${pkgs.stdenv.hostPlatform.system}.hindsight-control-plane;
 in
 {
+  imports = [ "${self}/modules/Services/postgresql.nix" ];
+
   services.postgresql = {
     enable = lib.mkDefault true;
     extensions = ps: [ ps.pgvector ];
@@ -81,6 +83,8 @@ in
       HINDSIGHT_API_EMBEDDINGS_OPENAI_MODEL = "qwen3-embedding-8b";
       HINDSIGHT_API_EMBEDDINGS_OPENAI_DIMENSIONS = "1536";
       HINDSIGHT_API_DECISION_MODEL_PROVIDER = "typesafe";
+      HINDSIGHT_API_DECISION_MODEL_BASE_URL = "https://opencode.ai/inference/go/systemone";
+      HINDSIGHT_API_DECISION_MODEL_MODEL = "jev-1.16";
       HINDSIGHT_API_RECALL_DECISION_MODEL_FALLBACK = "true";
       HINDSIGHT_API_RERANKER_PROVIDER = "siliconflow";
       HINDSIGHT_API_RERANKER_SILICONFLOW_MODEL = "Qwen/Qwen3-Reranker-8B";

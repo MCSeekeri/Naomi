@@ -12,7 +12,6 @@
       gnumake
       musl
       nodejs
-      yarn-berry
       # 常用工具
       nix-diff
     ];
